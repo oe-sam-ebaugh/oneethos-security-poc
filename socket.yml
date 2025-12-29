@@ -1,0 +1,24 @@
+version: 2
+projectIgnorePaths:
+  - "test/**"     # Don't scan test specific files as strictly
+  - "cypress/**"  # Ignore Cypress internal folders to reduce noise
+
+issueRules:
+  # --- ZERO TOLERANCE (Block the PR immediately) ---
+  # These are non-negotiable for banking security.
+  malware: error
+  typosquat: error       # e.g. 'react-dom-conf' instead of 'react-dom'
+  telemetry: error       # Packages that track your usage data
+  troll: error           # "Protestware" or packages with political messages
+  license: error         # Block unapproved licenses (crucial for IP protection)
+
+  # --- MANUAL REVIEW (Warn but don't auto-block) ---
+  # These are risky, but sometimes necessary (like Cypress using install scripts).
+  installScripts: warn   # Warns you so you can check: "Is this script safe?"
+  networkAccess: warn    # Warns if a package calls home (Cypress does this)
+  shell: warn            # Warns if a package runs shell commands
+  envVars: warn          # Warns if a package reads .env files (High Risk!)
+
+  # --- HOUSEKEEPING ---
+  deprecated: ignore     # Ignore "old" packages for this PoC (focus on security first)
+
